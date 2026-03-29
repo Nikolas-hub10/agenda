@@ -1,11 +1,65 @@
-import express from 'express';
 import { criar, listar, atualizar, deletar } from '../controllers/contatoController.js';
-import auth from '../middlewares/authMiddleware.js';
 
-const router = express.Router();
-router.post('/', auth, criar);
-router.get('/', auth, listar);
-router.put('/:id', auth, atualizar);
-router.delete('/:id', auth, deletar);
+async function contatoRoutes(fastify, options) {
+  
+  fastify.addHook('preHandler', fastify.authenticate);
 
-export default router;
+  
+  fastify.post('/', {
+    schema: schemas.criarContato
+  }, criar);
+
+  
+  fastify.get('/', listar);
+
+  
+  fastify.put('/:id', {
+    schema: {
+      ...schemas.paramId,
+      body: schemas.contato
+    }
+  }, atualizar);
+
+  
+  fastify.delete('/:id', {
+    schema: schemas.paramId
+  }, deletar);
+}
+
+
+const schemas = {
+  contato: {
+    type: 'object',
+    properties: {
+      nome: { type: 'string', minLength: 1, maxLength: 100 },
+      telefone: { type: 'string', minLength: 8, maxLength: 20 },
+      email: { type: 'string', format: 'email', maxLength: 150 }
+    }
+  },
+
+  criarContato: {
+    body: {
+      type: 'object',
+      required: ['nome', 'telefone'],
+      properties: {
+        nome: { type: 'string', minLength: 1, maxLength: 100 },
+        telefone: { type: 'string', minLength: 8, maxLength: 20 },
+        email: { type: 'string', format: 'email', maxLength: 150 }
+      }
+    }
+  },
+
+  paramId: {
+    params: {
+      type: 'object',
+      required: ['id'],
+      properties: {
+        id: { type: 'string', pattern: '^[0-9]+$' }
+      }
+    }
+  }
+};
+
+
+
+export default contatoRoutes;

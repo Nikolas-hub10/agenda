@@ -15,7 +15,7 @@ const start = async () => {
 };
 
 // Graceful shutdown
-const gracefulShutdown = async (signal) => {
+const gracefulShutdown = async (signal) => {  
   console.log(`\n Recebido ${signal}, encerrando servidor...`);
   await fastify.close();
   process.exit(0);

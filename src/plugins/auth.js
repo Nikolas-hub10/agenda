@@ -5,7 +5,7 @@ async function authPlugin(fastify, options) {
   fastify.decorate('authenticate', async function(request, reply) {
     try {
       // O @fastify/jwt já procura o Header Authorization: Bearer automaticamente
-      await request.jwtVerify();
+      await request.jwtVerify();  
       
       // O ID e dados do usuário ficam disponíveis em request.user
       request.usuarioId = request.user.id; 

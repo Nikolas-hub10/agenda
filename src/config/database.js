@@ -19,10 +19,10 @@ async function databasePlugin(fastify, options) {
   // Teste de conexão
   try {
     const connection = await pool.getConnection();
-    fastify.log.info('🗄️ Conectado ao MySQL via Pool!');
+    fastify.log.info(' Conectado ao MySQL via Pool!');
     connection.release();
   } catch (err) {
-    fastify.log.error('❌ Erro ao conectar ao banco (Pool):', err.message);
+    fastify.log.error(' Erro ao conectar ao banco (Pool):', err.message);
     throw err;
   }
 
@@ -32,7 +32,7 @@ async function databasePlugin(fastify, options) {
   // Hook para fechar conexões quando o servidor encerrar
   fastify.addHook('onClose', async (instance) => {
     await instance.db.end();
-    instance.log.info('🔌 Conexões do banco de dados fechadas');
+    instance.log.info(' Conexões do banco de dados fechadas');
   });
 }
 

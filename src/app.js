@@ -13,7 +13,7 @@ async function authPlugin(fastify, options) {
         throw fastify.httpErrors.unauthorized('Token inválido ou expirado');
       }
     });
-  }
+  } 
 }
 
 const fastify = Fastify({

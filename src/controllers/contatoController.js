@@ -64,7 +64,7 @@ export const deletar = async (request, reply) => {
       } 
     });
 
-    if (deletedRows === 0) {
+    if (deletedRows === 0) {  
       throw request.server.httpErrors.notFound('Contato não encontrado');
     }
 

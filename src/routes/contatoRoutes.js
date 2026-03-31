@@ -6,7 +6,7 @@ async function contatoRoutes(fastify, options) {
 
   
   fastify.post('/', {
-    schema: schemas.criarContato
+    schema: schemas.criarContato  
   }, criar);
 
   

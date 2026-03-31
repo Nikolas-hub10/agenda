@@ -22,7 +22,7 @@ class UsuarioController {
     
     const { nomeusuario, emailusuario, usuariosenha } = request.body;
 
-    try {
+    try { 
       const salt = await bcrypt.genSalt(12);
       const senhaHash = await bcrypt.hash(usuariosenha, salt);
 
